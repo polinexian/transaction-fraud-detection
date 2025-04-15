@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融风控控制台</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .grid-system {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .function-card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin: 0 0 1rem;
+            font-size: 1.25rem;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            text-align: center;
+            transition: background 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .nav-button:hover {
+            background: #0069d9;
+        }
+
+        .system-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="system-header">
+            <h1>金融风控智能平台</h1>
+            <p>版本 2.1 | 最后更新：2024-03-20</p>
+        </div>
+        
+        <div class="grid-system">
+            <div class="function-card">
+                <h3 class="card-title">实时风险评估</h3>
+                <a href="/assess" class="nav-button">开始新评估</a>
+            </div>
+            
+            <div class="function-card">
+                <h3 class="card-title">历史记录查询</h3>
+                <a href="/history" class="nav-button">查看历史记录</a>
+            </div>
+
+            <div class="function-card">
+                <h3 class="card-title">系统监控面板</h3>
+                <a href="/monitor" class="nav-button">进入监控中心</a>
+            </div>
+
+            <div class="function-card">
+                <h3 class="card-title">模型管理中心</h3>
+                <a href="/models" class="nav-button">管理AI模型</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

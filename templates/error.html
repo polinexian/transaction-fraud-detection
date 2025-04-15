@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>错误提示</title>
+    <style>
+        .error-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #ffe6e6;
+            border: 2px solid #ff4d4d;
+            border-radius: 8px;
+        }
+        .error-title {
+            color: #cc0000;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <h1 class="error-title">系统错误</h1>
+        <p>错误信息：{{ error }}</p>
+        <a href="/assess">返回评估页面</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>风险评估结果</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+
+        .result-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+        }
+
+        .risk-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .risk-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .risk-level {
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            background: #f8f9fa;
+        }
+
+        .feature-card.alert {
+            border-color: var(--danger-color);
+            background: #fff5f5;
+        }
+
+        .feature-title {
+            color: #6c757d;
+            margin: 0 0 1rem;
+        }
+
+        .feature-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .factor-list {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <div class="risk-header">
+            <h1>风险评估报告</h1>
+            <div class="risk-score" style="color: {% if risk_score >= 0.7 %}var(--danger-color){% elif risk_score >= 0.4 %}var(--warning-color){% else %}var(--success-color){% endif %};">
+                {{ "%.1f"|format(risk_score * 100) }}%
+            </div>
+            <div class="risk-level" style="background: {% if risk_score >= 0.7 %}var(--danger-color){% elif risk_score >= 0.4 %}var(--warning-color){% else %}var(--success-color){% endif %}; color: white;">
+                {% if risk_score >= 0.7 %}高风险{% elif risk_score >= 0.4 %}中风险{% else %}低风险{% endif %}
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card {% if feature_details.is_proxy %}alert{% endif %}">
+                <h3 class="feature-title">网络特征</h3>
+                <div class="feature-value">
+                    {{ '使用代理服务器 🔴' if feature_details.is_proxy else '正常网络环境 🟢' }}
+                </div>
+                <div class="feature-value">
+                    IP类型: {{ feature_details.ip_type|upper }}
+                </div>
+            </div>
+
+            <div class="feature-card {% if feature_details.is_night %}alert{% endif %}">
+                <h3 class="feature-title">时间特征</h3>
+                <div class="feature-value">
+                    交易时间: {{ feature_details.trans_hour }}时
+                    {{ '(夜间交易)' if feature_details.is_night }}
+                </div>
+                <div class="feature-value">
+                    近期交易: {{ feature_details.trans_count_1h }}次/小时
+                </div>
+            </div>
+
+            <div class="feature-card {% if feature_details.address_mismatch %}alert{% endif %}">
+                <h3 class="feature-title">业务特征</h3>
+                <div class="feature-value">
+                    地址一致性: {{ '不一致 🔴' if feature_details.address_mismatch else '一致 🟢' }}
+                </div>
+                <div class="feature-value">
+                    商品单价: ${{ "%.2f"|format(feature_details.amount_per_item) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="factor-list">
+            <h3>主要风险因素</h3>
+            <ul>
+                {% for factor in risk_factors %}
+                <li style="margin: 1rem 0; padding: 0.5rem; background: #fff; border-radius: 4px;">
+                    <span style="color: var(--danger-color);">■</span>
+                    {{ factor.factor }} 
+                    <span style="color: #6c757d;">(影响权重: {{ "%.1f"|format(factor.weight * 100) }}%)</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
