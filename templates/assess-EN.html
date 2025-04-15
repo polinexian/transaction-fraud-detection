@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Review Detection</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+        }
+
+        .form-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>Fraud Review Detection System</h1>
+            <p>Analyze review authenticity using advanced AI detection</p>
+        </div>
+
+        <form action="/assess/en" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="category">Product Category</label>
+                    <select name="category" id="category" required>
+                        <option value="Home_and_Kitchen">Home & Kitchen</option>
+                        <option value="Sports_and_Outdoors">Electronics</option>
+                        <option value="Electronics">Books</option>
+                        <option value="Movies_and_TV">Home & Kitchen</option>
+                        <option value="Tools_and_Home_Improvement">Electronics</option>
+                        <option value="Pet_Supplies">Books</option>
+                        <option value="Kindle_Store">Home & Kitchen</option>
+                        <option value="Books">Electronics</option>
+                        <option value="Toys_and_Games">Books</option>
+                        <option value="Clothing_Shoes_and_Jewelry">Home & Kitchen</option>
+                        <option value="Home Appliances">Electronics</option>
+                        <option value="Toys">Books</option>
+                        <option value="Beauty">Home & Kitchen</option>
+                        <option value="Clothing">Electronics</option>
+                        <option value="Sporting Goods">Books</option>
+                        <option value="Food">Books</option>
+                        <option value="Automotive">Books</option>
+                        <option value="Gardening">Books</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">Product Rating</label>
+                    <input type="number" id="rating" name="rating" 
+                           min="1" max="5" value="5" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="text">Review Content</label>
+                <textarea id="text" name="text" rows="5" 
+                          placeholder="Enter review text..." required></textarea>
+            </div>
+
+            <button type="submit">Analyze Review</button>
+        </div>
+    </div>
+</body>
+</html>

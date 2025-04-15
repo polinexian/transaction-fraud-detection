@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+
+        .result-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+        }
+
+        .risk-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .risk-score {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: var(--danger-color);
+        }
+
+        .risk-level {
+            font-size: 1.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            display: inline-block;
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .risk-level.safe {
+            background: var(--success-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            background: #f8f9fa;
+        }
+
+        .feature-card.alert {
+            border-color: var(--danger-color);
+            background: #fff5f5;
+        }
+
+        .feature-title {
+            color: #6c757d;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .feature-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #212529;
+        }
+
+        .factor-list {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .factor-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .action-buttons {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <div class="risk-header">
+            <h1>Analysis Report</h1>
+            <div class="risk-score">{{ "%.1f"|format(risk_score*100) }}%</div>
+            <div class="risk-level {{ 'safe' if risk_score <= 0.5 else '' }}">
+                {{ 'High Risk!' if risk_score > 0.5 else 'Low Risk' }}
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-title">Text Length</div>
+                <div class="feature-value">
+                    {{ feature_details.text_length }} characters
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-title">Analysis Time</div>
+                <div class="feature-value">{{ feature_details.processed_time }}</div>
+            </div>
+        </div>
+
+        <div class="factor-list">
+            <h3>Key Risk Factors</h3>
+            {% for factor in risk_factors %}
+            <div class="factor-item">
+                <span>{{ factor.factor }}</span>
+                <span>{{ "%.0f"|format(factor.weight*100) }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="action-buttons">
+            <a href="/assess/en" class="btn btn-primary">New Analysis</a>
+        </div>
+    </div>
+</body>
+</html>
