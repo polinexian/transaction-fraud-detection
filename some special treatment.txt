@@ -1,0 +1,4 @@
+方法二：使用 VS Code 界面
+按下 F1 或 Ctrl + Shift + P 打開命令面板。
+輸入 Python: Create Environment，選擇虛擬環境類型（推薦 venv），並指定 Python 解釋器。(選擇環境)
+輸入 Python: Select Interpreter 並執行。(選擇本地python版本)
