@@ -1,0 +1,14 @@
+# 下载 7-Zip：https://www.7-zip.org/
+# 分卷压缩为 20MB 的 .zip 文件（需替换 7z.exe 路径）
+
+# 替换你的 7z.exe 路径（默认安装路径）
+分卷
+"C:\Program Files\7-Zip\7z.exe" a -v20m "ceshi-1_split.csv.7z" "ceshi-1.csv"
+合并
+"C:\Program Files\7-Zip\7z.exe" x "ceshi-1_split.csv.7z.001"
+
+
+分卷
+"C:\Program Files\7-Zip\7z.exe" a -v20m "dbip-city-lite-2025-03_split.mmdb.7z" "dbip-city-lite-2025-03.mmdb"
+合并
+"C:\Program Files\7-Zip\7z.exe" x "dbip-city-lite-2025-03_split.mmdb.7z.001"
